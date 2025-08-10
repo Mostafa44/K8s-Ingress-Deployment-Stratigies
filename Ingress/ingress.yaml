@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: demo.info
+    http:
+      paths:
+        - path: /quote
+          pathType: Exact
+          backend:
+            service:
+              name: quote
+              port:
+                name: http
+        - path: /questions
+          pathType: Prefix
+          backend:
+            service:
+              name: quiz
+              port:
+                name: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-configuration
+data:
+  allow-backend-server-header: "true"
+  use-forwarded-headers: "true"
